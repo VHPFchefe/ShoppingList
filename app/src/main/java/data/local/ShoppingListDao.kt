@@ -2,10 +2,10 @@ package data.local
 
 import androidx.room.Dao
 import androidx.room.Delete
-import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
+import androidx.room.Upsert
 import data.local.model.CategoryListDb
 import data.local.model.CategoryWithAllData
 import data.local.model.ShoppingItemDb
@@ -15,23 +15,25 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface ShoppingListDao {
     @Transaction
-    @Insert
-    suspend fun insertCategoryList(categoryList: CategoryListDb)
-    @Transaction
-    @Update
-    suspend fun updateCategoryList(categoryList: CategoryListDb)
+    @Upsert
+    suspend fun upsertCategoryList(categoryList: CategoryListDb)
     @Transaction
     @Delete
     suspend fun deleteCategoryList(categoryList: CategoryListDb)
+
     @Transaction
-    @Insert
-    suspend fun insertShoppingList(shoppingList: ShoppingListDb)
-    @Transaction
-    @Update
-    suspend fun updateShoppingList(shoppingList: ShoppingListDb)
+    @Upsert
+    suspend fun upsertShoppingList(shoppingList: ShoppingListDb)
     @Transaction
     @Delete
     suspend fun deleteShoppingList(shoppingList: ShoppingListDb)
+
+    @Transaction
+    @Upsert
+    suspend fun upsertShoppingItem(shoppingItem: ShoppingItemDb)
+    @Transaction
+    @Delete
+    suspend fun deleteShoppingItem(shoppingItem: ShoppingItemDb)
 
     @Transaction
     @Query("SELECT * FROM category_list")

@@ -7,6 +7,7 @@ import presentation.home.domain.model.ShoppingListUi
 
 @Immutable
 data class HomeState(
+    // Category
     val categoriesUi: List<CategoryListUi> = emptyList(),
     val categoryName: String = "",
     val selectedCategory: CategoryListUi? = null,
@@ -14,9 +15,20 @@ data class HomeState(
     val isEditingCategory: Boolean = false,
     val isDialogCategoryOpen: Boolean = false,
 
+    // ShoppingList
     val selectedShoppingList: ShoppingListUi? = null,
     val shoppingListName: String = "",
     val isEditingShoppingListTitle: Boolean = false,
 
-    val shoppingItemName: String = ""
+    // ShoppingItem
+    val newItem: ShoppingItemUi = ShoppingItemUi(
+        name = "Novo item",
+        quantity = 0,
+        unity = "un",
+        isChecked = false,
+        idShoppingList = 0,
+        idShoppingItem = null
+    ),
+    val shoppingItemName: String = "",
+    val isEditShoppingItem: Boolean = false
 )
