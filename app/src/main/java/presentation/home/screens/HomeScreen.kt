@@ -92,7 +92,7 @@ fun TopAppBar(){
             }
         }
         Text(
-            text = "NOME DO APP",
+            text = "LISTAKI", //TODO string resource
             fontFamily = BungeeFamily,
             fontSize = 26.sp,
             color = AppColors.Orange500,

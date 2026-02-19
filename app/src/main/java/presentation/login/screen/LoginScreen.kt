@@ -75,7 +75,7 @@ fun LoginScreen(onLoginSuccess: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "NOME DO APP",
+                text = "LISTAKI", // TODO string resource
                 fontFamily = BungeeFamily,
                 fontSize = 46.sp,
                 color = AppColors.Black,

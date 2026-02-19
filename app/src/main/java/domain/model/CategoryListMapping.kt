@@ -56,7 +56,8 @@ fun List<ShoppingItemDb>.toShoppingItemFromDb(): List<ShoppingItem> {
                 name = it.name,
                 quantity = it.quantity,
                 unity = it.unity,
-                isChecked = it.isChecked
+                isChecked = it.isChecked,
+                idShoppingList = it.idShoppingList
             )
         }
     }
@@ -146,8 +147,31 @@ fun List<ShoppingItem>.toShoppingItemUi(): List<ShoppingItemUi> {
                 name = it.name,
                 quantity = it.quantity,
                 unity = it.unity,
-                isChecked = it.isChecked
+                isChecked = it.isChecked,
+                idShoppingList = it.idShoppingList
             )
         }
     }
+}
+
+fun ShoppingItemUi.toShoppingItemDb(): ShoppingItemDb {
+    return ShoppingItemDb(
+        id = idShoppingItem,
+        name = name,
+        quantity = quantity,
+        unity = unity,
+        isChecked = isChecked,
+        idShoppingList = idShoppingList
+    )
+}
+
+fun ShoppingItemDb.toShoppingItemUi(): ShoppingItemUi {
+    return ShoppingItemUi(
+        idShoppingItem = id,
+        name = name,
+        quantity = quantity,
+        unity = unity,
+        isChecked = isChecked,
+        idShoppingList = idShoppingList
+    )
 }

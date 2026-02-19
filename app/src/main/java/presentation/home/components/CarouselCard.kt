@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -59,11 +58,13 @@ fun CarouselCard(
         ){
             Row(
                 modifier = Modifier
-                    .fillMaxWidth()
+                    .fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
             ){
                 Text(
                     modifier = Modifier
                         .padding(end = 8.dp)
+                        .weight(.8f)
                     ,
                     text = if(category.name == "")
                         "Criar uma categoria de compras"
@@ -108,7 +109,7 @@ fun CarouselCard(
                         iconSize = 52.dp,
                         text = "",
                         onClick = {
-                            onEvent(HomeEvent.CreateShoppingList(category.idCategory?:-1))
+                            onEvent(HomeEvent.AddShoppingList(category.idCategory?:-1))
                         }
                     )
                 }
@@ -137,7 +138,7 @@ fun CarouselCard(
                         iconSize = 52.dp,
                         text = "",
                         onClick = {
-                            onEvent(HomeEvent.CreateShoppingList(category.idCategory?:-1))
+                            onEvent(HomeEvent.AddShoppingList(category.idCategory?:-1))
                         }
                     )
                 }
@@ -201,7 +202,8 @@ fun CarouselCardPreviewWithItems(){
             name = "Item",
             quantity = 2,
             unity = "unity",
-            isChecked = it % 2 == 0
+            isChecked = it % 2 == 0,
+            idShoppingList = 1
         )
     }
     val shoppingList: List<ShoppingListUi> = List(2) {
@@ -229,7 +231,8 @@ fun CarouselCardPreviewWithOneItem(){
             name = "Item",
             quantity = 2,
             unity = "unity",
-            isChecked = it % 2 == 0
+            isChecked = it % 2 == 0,
+            idShoppingList = 1
         )
     }
     val shoppingList: List<ShoppingListUi> = List(1) {
@@ -240,5 +243,5 @@ fun CarouselCardPreviewWithOneItem(){
             idCategory = null
         )
     }
-    CarouselCard(CategoryListUi(null,"Preview",shoppingList), HomeState(), {})
+    CarouselCard(CategoryListUi(null,"Preview com nome extenso",shoppingList), HomeState(), {})
 }
